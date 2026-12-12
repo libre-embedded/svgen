@@ -2,11 +2,11 @@
     =====================================
     generator=datazen
     version=3.2.4
-    hash=b3f8f29fbcf67f46bcb062cb593a9e11
+    hash=468abd956a6d2d6db23b65657d9189a7
     =====================================
 -->
 
-# svgen ([0.9.9](https://pypi.org/project/svgen/))
+# svgen ([0.10.0](https://pypi.org/project/svgen/))
 
 [![python](https://img.shields.io/pypi/pyversions/svgen.svg)](https://pypi.org/project/svgen/)
 ![Build Status](https://github.com/libre-embedded/svgen/workflows/Python%20Package/badge.svg)

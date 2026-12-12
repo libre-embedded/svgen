@@ -8,6 +8,8 @@ from vcorelib.dict import GenericStrDict
 # internal
 from svgen.attribute import XMLNS, Attribute
 from svgen.attribute.viewbox import ViewBox
+from svgen.color.gradient import lightness_gradient
+from svgen.color.resolve import get_color
 from svgen.config import initialize_config
 from svgen.element import Element
 from svgen.element.path import compose_borders
@@ -60,11 +62,44 @@ def add_background_grid(
 
     # Add a colored background rectangle, if at least 'color' is specified.
     if "color" in background:
-        elem = Rect.centered(
-            svg.viewbox,
-            color=background["color"],
-            prop=background.get("property", "fill"),
-        )
+        elem = Rect.centered(svg.viewbox)
+
+        color = get_color(background["color"])
+        magnitude = background.get("gradient_magnitude", None)
+        if magnitude is not None:
+            to_add.append(
+                Element(
+                    tag="defs",
+                    children=[
+                        lightness_gradient(
+                            (
+                                "0%",
+                                str(
+                                    get_color(
+                                        color, lightness=magnitude, delta=True
+                                    )
+                                ),
+                            ),
+                            (
+                                "50%",
+                                str(get_color(color, delta=True)),
+                            ),
+                            (
+                                "100%",
+                                str(
+                                    get_color(
+                                        color, lightness=-magnitude, delta=True
+                                    )
+                                ),
+                            ),
+                            id="background-gradient",
+                        )
+                    ],
+                )
+            )
+            elem["fill"] = "url('#background-gradient')"
+        else:
+            elem["fill"] = str(color)
 
         opacity = background.get("opacity", None)
         if opacity is not None:
