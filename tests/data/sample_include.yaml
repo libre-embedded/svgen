@@ -17,3 +17,8 @@ variants:
       border:
         color: blue
         opacity: 0.5
+
+  - name: background_gradient
+    data:
+      background:
+        gradient_magnitude: 0.5
