@@ -4,6 +4,7 @@ svgen - Test the 'svgen.color' module.
 
 # module under test
 from svgen.color import Color
+from svgen.color.gradient import lightness_gradient
 from svgen.color.hsl import Hsl
 from svgen.color.resolve import get_color
 from svgen.color.rgb import Rgb
@@ -24,3 +25,9 @@ def test_color_basic():
         saturation_count=0,
         lightness_count=0,
     ) == Color.from_ctor("hsl(180, 0%, 0%)")
+
+
+def test_lightness_gradient_basic():
+    """Single invocation."""
+
+    assert lightness_gradient(("0%", "white"), ("100%", "black"))

@@ -74,7 +74,7 @@ class Element:
         classes = set(raw.split())
         for item in data:
             classes.add(item)
-        self["class"] = " ".join(classes)
+        self["class"] = " ".join(sorted(classes))
 
         return self
 
@@ -177,7 +177,7 @@ class Element:
         attr_strs = [x.encode(quote) for x in self.attributes.values()] + list(
             self.booleans
         )
-        attrs = " ".join(x for x in attr_strs if x)
+        attrs = " ".join(x for x in sorted(attr_strs) if x)
         output.write(f"<{self.tag}")
         if attrs:
             output.write(f" {attrs}")
